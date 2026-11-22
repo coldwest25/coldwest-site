@@ -1,6 +1,8 @@
 document.documentElement.classList.add("js");
 
 const LANG = document.documentElement.lang === "en" ? "en" : "ar";
+/* Site root = where this script lives, so pages in sub-folders find shared files */
+const SITE_ROOT = new URL(".", document.currentScript ? document.currentScript.src : document.baseURI);
 const WA = "966550197070";
 const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
@@ -159,7 +161,7 @@ function renderSymptom(key, animate) {
   setTimeout(apply, 180);
 }
 
-chips.forEach((chip, idx) => {
+if (heading) chips.forEach((chip, idx) => {
   chip.addEventListener("click", () => {
     chips.forEach((c) => c.setAttribute("aria-selected", String(c === chip)));
     renderSymptom(chip.dataset.sym, true);
@@ -174,7 +176,7 @@ chips.forEach((chip, idx) => {
     next.click();
   });
 });
-renderSymptom("cool", false);
+if (heading) renderSymptom("cool", false);
 
 /* ---------- Parts origin ---------- */
 const NOTES_AR = {
@@ -240,7 +242,9 @@ if (counter && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const GA_ID = "G-5LYTYQK1WR";
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
-if (GA_ID) {
+/* Count real visits only: coldwest.sa, or a local test opened with ?ga_test=1 */
+const GA_ON = GA_ID && (/(^|\.)coldwest\.sa$/.test(location.hostname) || new URLSearchParams(location.search).has("ga_test"));
+if (GA_ON) {
   const tag = document.createElement("script");
   tag.async = true;
   tag.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -257,7 +261,7 @@ document.addEventListener("click", (e) => {
 /* ---------- Brand fonts, packaged per the Thmanyah licence: no font file is served ---------- */
 if (document.documentElement.lang !== "en") {
   (async () => {
-    const res = await fetch(new URL("assets/app/brand.dat", document.baseURI));
+    const res = await fetch(new URL("assets/app/brand.dat", SITE_ROOT));
     if (!res.ok) return;
     const data = new Uint8Array(await res.arrayBuffer());
     const key = [31,235,82,236,120,165,25,194,131,227,49,185,133,44,140,53,249,15,248,40,192,209,134,170,23,230,11,115,65,25,117,64];

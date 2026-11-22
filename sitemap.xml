@@ -12,4 +12,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://coldwest.sa/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://coldwest.sa/"/>
   </url>
+  <url>
+    <loc>https://coldwest.sa/ac-maintenance-makkah/</loc>
+  </url>
 </urlset>
