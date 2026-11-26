@@ -754,3 +754,17 @@ button.gbadge-cta { width: 100%; border: 0; cursor: pointer; }
   .price-cta .btn { width: 100%; }
   .area-grid p { font-size: 16.5px; }
 }
+
+/* Service pages: links between services (home + every service page) */
+.svc-related { background: var(--paper); padding-block: 64px; }
+.svc-related h2 { font: 700 clamp(24px, 2.4vw, 30px)/1.35 var(--display); color: var(--navy); margin-block-end: 24px; }
+.svc-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.svc-links a { display: grid; gap: 4px; height: 100%; padding: 18px 20px; border-radius: var(--r-card); background: var(--white); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s var(--ease-out), transform .2s var(--ease-out); }
+.svc-links a:hover { border-color: var(--tech); transform: translateY(-2px); }
+.svc-links a:focus-visible { outline: 3px solid var(--tech); outline-offset: 2px; }
+.svc-links strong { font: 700 17px/1.5 var(--sans); color: var(--navy); }
+.svc-links span { font-size: 14.5px; line-height: 1.6; color: var(--steel); }
+.svc-links span .num { font-size: inherit; color: inherit; }
+.svc-links-home { margin-block-start: 32px; }
+.svc-links-home a { background: var(--frost); border-color: transparent; }
+@media (prefers-reduced-motion: reduce) { .svc-links a { transition: none; } .svc-links a:hover { transform: none; } }
