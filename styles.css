@@ -768,3 +768,18 @@ button.gbadge-cta { width: 100%; border: 0; cursor: pointer; }
 .svc-links-home { margin-block-start: 32px; }
 .svc-links-home a { background: var(--frost); border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .svc-links a { transition: none; } .svc-links a:hover { transform: none; } }
+
+/* Guide pages: question pages (/ac-not-cooling/, /ac-cleaning-price-makkah/, /when-to-clean-ac/, /fridge-not-cooling/) */
+.guide-sec { background: var(--white); }
+.guide-prose { max-width: 760px; }
+.guide-prose h2 { font: 700 clamp(28px, 3vw, 40px)/1.3 var(--display); color: var(--navy); text-wrap: balance; }
+.guide-prose h2 + * { margin-block-start: 16px; }
+.guide-prose * + h2 { margin-block-start: 48px; }
+.guide-prose p { margin-block-start: 14px; max-width: 62ch; }
+.guide-prose strong { color: var(--navy); }
+.guide-note { margin-block-start: 24px; padding: 16px 20px; border-radius: var(--r-field); background: var(--amber-light); border-inline-start: 4px solid var(--amber); color: var(--navy); font-size: 16px; line-height: 1.8; }
+.svc-related + .svc-related { padding-block-start: 0; }
+@media (max-width: 640px) {
+  .guide-prose p { font-size: 16.5px; }
+  .guide-prose * + h2 { margin-block-start: 36px; }
+}

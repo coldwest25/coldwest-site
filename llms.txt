@@ -25,6 +25,13 @@ Cold West (مؤسسة الغرب البارد) is an air-conditioning, refrigera
 - [معدات المطابخ التجارية في مكة](https://coldwest.sa/commercial-kitchen-equipment-makkah/): supply and maintenance of commercial kitchen equipment, cold rooms, hoods and central AC.
 - [عقود الصيانة في مكة](https://coldwest.sa/maintenance-contracts-makkah/): annual maintenance contracts for restaurants, hotels, shops, offices and buildings.
 
+## Guides
+
+- [ليش المكيف ما يبرد؟](https://coldwest.sa/ac-not-cooling/): common causes of an AC that runs but does not cool (dirty filter, low refrigerant from a leak, hot or dirty outdoor unit, weak capacitor or compressor, faulty sensor), what to check yourself first, and the matching repair prices.
+- [كم سعر غسيل المكيف في مكة؟](https://coldwest.sa/ac-cleaning-price-makkah/): AC wash prices in Makkah: split AC 79 SAR per unit, 189 SAR for three, 50 SAR for each extra split unit; window AC 69 SAR per unit; VAT included; what the wash covers.
+- [متى أغسل المكيف؟ وكل كم مرة؟](https://coldwest.sa/when-to-clean-ac/): how often to wash an AC (a full wash before summer at least; filter checks every few weeks in heavy use), signs it needs a wash now, and how to clean the filter yourself.
+- [ليش الثلاجة ما تبرد؟](https://coldwest.sa/fridge-not-cooling/): why a fridge stops cooling (thermostat setting, defrost timer or freezer sensor, dirty condenser, refrigerant leak, compressor), checks to do first, and fridge repair prices.
+
 ## More
 
 - [الصفحة الرئيسية](https://coldwest.sa/)
