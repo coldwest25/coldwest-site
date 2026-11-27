@@ -783,3 +783,27 @@ button.gbadge-cta { width: 100%; border: 0; cursor: pointer; }
   .guide-prose p { font-size: 16.5px; }
   .guide-prose * + h2 { margin-block-start: 36px; }
 }
+
+/* Keep the original image boxes in grid and flex layouts. */
+picture { display: contents; }
+picture > source { display: none; }
+
+.hero-title { grid-area: title; }
+.hero-kicker {
+  margin-block-end: 8px;
+  padding-block-end: .4em;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.page-hotels .svc-visit .fee-card p { margin: 0; }
+.page-hotels .cta-row .btn { white-space: normal; text-align: center; }
+html[lang="ar"] .page-hotels .btn,
+html[lang="ar"] .page-hotels .gbadge-pill,
+html[lang="ar"] .page-hotels .client-work {
+  padding-block-end: .4em;
+  letter-spacing: 0;
+}
+html[lang="ar"] .page-hotels .btn,
+html[lang="ar"] .page-hotels .gbadge-pill { padding-block-start: .4em; }

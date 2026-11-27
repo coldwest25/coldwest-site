@@ -25,6 +25,9 @@ Cold West (مؤسسة الغرب البارد) is an air-conditioning, refrigera
 - [معدات المطابخ التجارية في مكة](https://coldwest.sa/commercial-kitchen-equipment-makkah/): supply and maintenance of commercial kitchen equipment, cold rooms, hoods and central AC.
 - [عقود الصيانة في مكة](https://coldwest.sa/maintenance-contracts-makkah/): annual maintenance contracts for restaurants, hotels, shops, offices and buildings.
 
+- [تجهيز الفنادق قبل رمضان والحج](https://coldwest.sa/hotels-makkah/): صيانة التكييف والتبريد ومطابخ الفنادق والشقق المفروشة في مكة، ومعاينة مجانية للمنشآت.
+- [Hotel maintenance before Ramadan and Hajj](https://coldwest.sa/en/hotels-makkah/): seasonal maintenance for hotels, furnished apartments and hotel restaurants in Makkah.
+
 ## Guides
 
 - [ليش المكيف ما يبرد؟](https://coldwest.sa/ac-not-cooling/): common causes of an AC that runs but does not cool (dirty filter, low refrigerant from a leak, hot or dirty outdoor unit, weak capacitor or compressor, faulty sensor), what to check yourself first, and the matching repair prices.
