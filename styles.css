@@ -681,6 +681,7 @@ button.gbadge-cta { width: 100%; border: 0; cursor: pointer; }
 
 .svc-faults { background: var(--white); }
 .faults { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.kitchen-photos .g { aspect-ratio: 4 / 3; }
 .fault { display: flex; flex-direction: column; gap: 10px; padding: 28px 28px 24px; border-radius: var(--r-card); background: var(--frost); }
 .fault h3 { display: flex; align-items: center; gap: 10px; font: 700 21px/1.45 var(--sans); color: var(--navy); }
 .fault h3 .i { color: var(--tech); }
