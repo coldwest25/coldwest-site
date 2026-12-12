@@ -706,17 +706,6 @@ button.gbadge-cta { width: 100%; border: 0; cursor: pointer; }
 .fee-row strong { font-size: 19px; white-space: nowrap; }
 .fee-card p { margin-block-start: 6px; font-size: 14.5px; line-height: 1.7; color: var(--ice-light); }
 
-.svc-prices { background: var(--white); }
-.price-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px 40px; }
-.price-group h3 { font: 700 18px/1.5 var(--sans); color: var(--navy); padding-block-end: 8px; border-bottom: 2px solid var(--navy); }
-.price-group dl { margin: 0; }
-.price-group dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 12px 13px; border-bottom: 1px solid var(--line); }
-.price-group dt { font-size: 16.5px; line-height: 1.6; color: var(--ink); }
-.price-group dt small { display: block; font-size: 13.5px; line-height: 1.6; color: var(--steel); }
-.price-group dd { margin: 0; white-space: nowrap; font-size: 15px; color: var(--steel); }
-.price-group dd .num { font-size: 19px; font-weight: 700; color: var(--navy); }
-.price-cta { margin-block-start: 36px; }
-
 .svc-area { background: var(--frost); }
 .area-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 56px; align-items: center; }
 .area-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-img); }
@@ -751,8 +740,6 @@ button.gbadge-cta { width: 100%; border: 0; cursor: pointer; }
   .fee-card { padding: 24px 22px; }
   .visit-steps li { font-size: 16px; padding-inline-start: 48px; }
   .visit-steps li::before { width: 34px; height: 34px; font-size: 15px; }
-  .price-group dt { font-size: 15.5px; }
-  .price-cta .btn { width: 100%; }
   .area-grid p { font-size: 16.5px; }
 }
 
