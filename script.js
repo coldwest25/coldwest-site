@@ -342,3 +342,20 @@ if (document.documentElement.lang !== "en") {
     watched.forEach((el) => io.observe(el));
   }
 })();
+
+/* ---------- Ad landing pages: contact bar ---------- */
+(() => {
+  const bar = document.querySelector("[data-callbar]");
+  if (!bar) return;
+  // Visitors who land on the ductwork section get the ductwork message.
+  const wa = bar.querySelector("[data-duct-href]");
+  if (wa && location.hash === "#ductwork") {
+    wa.href = wa.dataset.ductHref;
+    wa.dataset.symptom = "ductwork";
+    wa.querySelector("span").textContent = "معاينة مجانية للدكت";
+  }
+  // The first screen already has both buttons: show the bar once they scroll away.
+  const cta = document.querySelector(".svc-hero .cta-row");
+  if (!cta || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([e]) => bar.classList.toggle("is-away", e.isIntersecting)).observe(cta);
+})();
