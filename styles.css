@@ -820,11 +820,13 @@ html[lang="ar"] .page-hotels .gbadge-pill { padding-block-start: .4em; }
 @media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
 
 /* ---------- Service pages: Google reviews ---------- */
-.reviews-svc .score-num .num { font-size: 72px; }
+.reviews-svc .reviews-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.reviews-svc .score { position: static; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
+.reviews-svc .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .reviews-svc .quotes blockquote p { font-size: 20px; }
 @media (max-width: 720px) {
   .reviews-svc .reviews-grid { gap: 28px; }
-  .reviews-svc .quotes { gap: 12px; }
+  .reviews-svc .quotes { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .reviews-svc .quotes blockquote { padding: 22px 22px 20px; }
   .reviews-svc .quotes blockquote p { font-size: 18px; }
 }
