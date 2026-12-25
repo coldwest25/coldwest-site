@@ -800,3 +800,33 @@ html[lang="ar"] .page-hotels .gbadge-pill {
 }
 html[lang="ar"] .page-hotels .btn,
 html[lang="ar"] .page-hotels .gbadge-pill { padding-block-start: .4em; }
+
+/* ---------- Ad landing pages: contact bar that stays on screen (phones) ---------- */
+.callbar { display: none; }
+@media (max-width: 720px) {
+  .callbar {
+    position: fixed; z-index: 55; inset-inline: 0; bottom: 0;
+    display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--white); border-top: 1px solid var(--line);
+    transition: transform .25s ease, visibility .25s;
+  }
+  .callbar.is-away { transform: translateY(100%); visibility: hidden; }
+  .callbar .btn { --h: 52px; width: 100%; padding-inline: 12px; font-size: 17px; white-space: nowrap; }
+  .callbar ~ .gbadge { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .callbar.is-away ~ .gbadge { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.callbar) { padding-block-end: calc(74px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
+
+/* ---------- Service pages: Google reviews ---------- */
+.reviews-svc .reviews-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.reviews-svc .score { position: static; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
+.reviews-svc .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reviews-svc .quotes blockquote p { font-size: 20px; }
+@media (max-width: 720px) {
+  .reviews-svc .reviews-grid { gap: 28px; }
+  .reviews-svc .quotes { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .reviews-svc .quotes blockquote { padding: 22px 22px 20px; }
+  .reviews-svc .quotes blockquote p { font-size: 18px; }
+}
