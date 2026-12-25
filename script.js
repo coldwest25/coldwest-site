@@ -347,12 +347,25 @@ if (document.documentElement.lang !== "en") {
 (() => {
   const bar = document.querySelector("[data-callbar]");
   if (!bar) return;
-  // Visitors who land on the ductwork section get the ductwork message.
+  // The WhatsApp message follows the section on screen: ductwork or installation.
   const wa = bar.querySelector("[data-duct-href]");
-  if (wa && location.hash === "#ductwork") {
-    wa.href = wa.dataset.ductHref;
-    wa.dataset.symptom = "ductwork";
-    wa.querySelector("span").textContent = "معاينة مجانية للدكت";
+  const duct = document.getElementById("ductwork");
+  if (wa && duct) {
+    const label = wa.querySelector("span");
+    const own = { href: wa.href, symptom: wa.dataset.symptom, text: label.textContent };
+    const setDuct = (on) => {
+      wa.href = on ? wa.dataset.ductHref : own.href;
+      wa.dataset.symptom = on ? "ductwork" : own.symptom;
+      label.textContent = on ? "معاينة مجانية للدكت" : own.text;
+    };
+    setDuct(location.hash === "#ductwork");
+    if ("IntersectionObserver" in window) {
+      // Clients and reviews are skipped on purpose: they keep the last message.
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) setDuct(en.target === duct); });
+      }, { rootMargin: "-50% 0px -50% 0px" });
+      document.querySelectorAll("main > section:not(.clients):not(.reviews)").forEach((el) => io.observe(el));
+    }
   }
   // The first screen already has both buttons: show the bar once they scroll away.
   const cta = document.querySelector(".svc-hero .cta-row");
