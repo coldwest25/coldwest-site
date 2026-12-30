@@ -711,6 +711,7 @@ button.gbadge-cta { width: 100%; border: 0; cursor: pointer; }
 .fee-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-block-start: 18px; padding-block-start: 16px; border-top: 1px solid rgba(203, 233, 247, .2); font-size: 16px; }
 .fee-row strong { font-size: 19px; white-space: nowrap; }
 .fee-card p { margin-block-start: 6px; font-size: 14.5px; line-height: 1.7; color: var(--ice-light); }
+.fee-card a { color: inherit; font-weight: 600; }
 
 .svc-area { background: var(--frost); }
 .area-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 56px; align-items: center; }
