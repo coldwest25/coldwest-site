@@ -396,3 +396,21 @@ if (document.documentElement.lang !== "en") {
   if (!cta || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(([e]) => bar.classList.toggle("is-away", e.isIntersecting)).observe(cta);
 })();
+
+/* ---------- Clients strip: logos slide from right to left ---------- */
+document.querySelectorAll(".clients-grid").forEach((list) => {
+  if (!("IntersectionObserver" in window)) return;
+  const strip = document.createElement("div");
+  strip.className = "clients-strip";
+  const copy = list.cloneNode(true);
+  copy.classList.add("clients-copy");
+  copy.setAttribute("aria-hidden", "true");
+  copy.querySelectorAll("img").forEach((img) => { img.alt = ""; });
+  list.before(strip);
+  strip.append(list, copy);
+  // Runs only near the screen, and loads every logo first so none pops in mid-slide.
+  new IntersectionObserver(([entry]) => {
+    strip.classList.toggle("is-near", entry.isIntersecting);
+    if (entry.isIntersecting) strip.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+  }, { rootMargin: "400px 0px" }).observe(strip);
+});
