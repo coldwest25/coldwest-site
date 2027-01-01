@@ -330,10 +330,34 @@ if (document.documentElement.lang !== "en") {
     });
   });
 
-  /* Step aside while the reviews section or the footer is on screen */
+  /* Step aside while the reviews section or the footer is on screen, or a button is underneath */
   const watched = [document.querySelector(".reviews"), document.querySelector(".site-footer")].filter(Boolean);
   const onScreen = new Set();
-  function syncAway() { badge.classList.toggle("is-away", !openCard() && onScreen.size > 0); }
+  let covering = false;
+  function syncAway() { badge.classList.toggle("is-away", !openCard() && (covering || onScreen.size > 0)); }
+
+  const buttons = [...document.querySelectorAll("main .btn")];
+  let queued = false;
+  const checkButtons = () => {
+    queued = false;
+    if (openCard()) return;
+    const gap = 8;
+    const b = badge.getBoundingClientRect(); // the wrapper itself never moves, only the pills inside it
+    covering = buttons.some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.top < b.bottom + gap && r.bottom > b.top - gap && r.left < b.right + gap && r.right > b.left - gap;
+    });
+    syncAway();
+  };
+  const queueCheck = () => { if (!queued) { queued = true; requestAnimationFrame(checkButtons); } };
+  if (buttons.length) {
+    addEventListener("scroll", queueCheck, { passive: true });
+    addEventListener("resize", queueCheck);
+    addEventListener("load", queueCheck);
+    // The contact bar moves the badge up or down when it slides in or out.
+    document.querySelector("[data-callbar]")?.addEventListener("transitionend", queueCheck);
+    queueCheck();
+  }
   if ("IntersectionObserver" in window && watched.length) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => (en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target)));
