@@ -234,6 +234,29 @@ main > section:first-child { padding-block-start: calc(var(--section) * .6); }
   .client-logo-mentality img { max-height: 44px; }
   .client-name { font-size: 15.5px; }
 }
+/* With motion allowed, script.js wraps the list in .clients-strip and adds one
+   hidden copy; both slide left by one full list, so the loop has no seam.
+   Without script or with reduced motion, the grid above stays. */
+.clients-copy { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .clients-strip {
+    display: flex; direction: ltr; overflow: hidden; border-block: 1px solid var(--line);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+  .clients-strip .clients-grid { display: flex; flex: none; border: 0; animation: clients-slide 38s linear infinite paused; }
+  .clients-strip.is-near .clients-grid { animation-play-state: running; }
+  .clients-strip .client { flex: none; width: 230px; border: 0; padding: 32px 20px 28px; }
+  html[dir="rtl"] .clients-strip .client { direction: rtl; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .clients-strip:hover .clients-grid { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 640px) {
+  .clients-strip .clients-grid { animation-duration: 30s; }
+  .clients-strip .client { width: 164px; padding: 24px 12px 20px; }
+}
+@keyframes clients-slide { to { transform: translateX(-100%); } }
 
 .services { background: var(--paper); }
 .audience { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
